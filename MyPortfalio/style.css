@@ -1,0 +1,630 @@
+body{
+    /* background: linear-gradient(to left, #e0e5ec,powderblue); */
+    background-color: #01090c;
+    color:white;
+}
+#side-menu-nav-bar{
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    margin: 0;
+    z-index:2;
+}
+.menu-btn{
+    max-width: 30px;
+    max-height: 30px;
+    padding: 4px;
+    top: 0;
+    margin: 0;
+    right: 10px;
+    border-style: none;
+    font-size: 17px;
+    box-shadow: 2px 2px 2px ;
+    border-radius: 4px;
+    cursor: pointer;
+    position: sticky;
+    z-index: 2;
+    animation-name: menu-burgar;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+@keyframes menu-burgar {
+    0% {background: linear-gradient(red,blue,green);}
+    50% {background: linear-gradient(to right, red,blue,green);}
+    75% {background: linear-gradient(red,blue,green);}
+}
+.menu-btn:hover{
+box-shadow: 0px 0px 10px 4px red;
+background-color: gainsboro;
+border-color: aquamarine;
+}
+.menu-btn.menu-btn:active{
+    color: blue;
+}
+/* Overlay */
+#overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    opacity: 0.5;
+    width: 100%;
+    height: 100%;
+    display: none;
+    animation-name: menu-burgar;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+@keyframes menu-burgar {
+    0% {background: linear-gradient(red,blue,green);}
+    50% {background: linear-gradient(to right, red,blue,green);}
+    100% {background: linear-gradient(red,blue,green);}
+}
+/* Side Menu */
+.side-menu{
+ top: 0;
+ left: 0;
+ width:0;
+ height: 100%;
+ display: block;
+ position: fixed; 
+ transition: 0.3s;
+ background-color: gainsboro;
+ overflow: hidden;
+ box-sizing: border-box;
+ box-shadow: 1px 1px 3px black;
+ z-index: 3;
+
+}
+.side-menu a{
+text-decoration: none;
+color: black;
+padding: 4px;
+margin-left: 3px;
+display: block;
+}
+.side-menu a:hover{
+    background-color: powderblue;
+}
+.side-menu img{
+    width:50px;
+    border-radius: 20px; 
+    float:right; 
+    padding: 4px 4px;
+    margin: 2px;
+    box-shadow: 0px 0px 5px white;
+}
+.side-menu img:hover{
+    opacity: 0.9;
+    box-shadow: 0px 0px 20px yellow;
+}
+.side-menu-div{
+background: linear-gradient(to left,green,blue,black);
+text-align: justify;
+color: white;
+padding: 1px;
+height: 75px;
+}
+.side-menu h2{
+    margin-top: 9px;
+    text-align: center;
+    font-family: georgia, sans-serif;
+
+}
+.side-menu span{
+color: yellow;
+margin-left: 40px;
+}
+/* Nave Bar  */
+ul{
+    display: inline-block;
+    position: sticky;
+    top: 0;
+    right: 50px;
+    margin: 0;
+    padding: 3px;
+    color: #01090c;
+    background-color: #e0e5ec;
+    border-left: 5px solid red;
+    animation-name: ul-dropdown;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+@keyframes ul-dropdown {
+    0% {background: linear-gradient(to right,red,green,blue); color: white; box-shadow: 2px 2px 10px white; }
+    50% {background: linear-gradient(to left,blue,red,green); color: white; box-shadow: -2px -2px 10px white;}
+    100% {background: linear-gradient(to right,green,blue,red); color:white; box-shadow: 2px 2px 10px white;}
+}
+.dropdown{
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    padding: 3px 6px;
+    text-align: center;
+}
+.dropdown:hover{
+    background-color: greenyellow;
+    color: #01090c;
+    border-left: 2px solid blue;
+}
+ul li{
+    list-style-type:none;
+}
+.dropdown-content{
+    position: absolute;
+    width: 100px;
+    padding: 3px;
+    top: 24px;
+    left: 0;
+    background-color: #e0e5ec;
+    box-shadow: 2px 2px 6px #a3b1c6;
+    text-align: center;
+    border-radius: 4px;
+    display: none;
+    z-index: 1;
+    animation-name: dropdown-nav1;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+@keyframes dropdown-nav1 {
+    0% {box-shadow: 3px 3px 20px red;}
+    50% {box-shadow: -3px -3px 20px blue}
+    70% {box-shadow: 3px 3px 20px green;}
+    100% {box-shadow: -3px 3px 20px red;}
+}
+ul a{
+    text-decoration: none;
+    padding: 5px 14px;
+    display: inline-block;
+    color: #01090c;
+}
+ul a:hover{
+    background-color: rgb(18, 233, 233);
+
+}
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+ul img{
+    width: 15px;
+    float: right;
+    animation-name: ul-image;
+
+}
+@keyframes ul-image {
+
+}
+
+.contact{
+    position: relative;
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 5px 0px;
+    color: black;
+    
+}
+.contact:hover{
+    background-color: #8bd7f3;
+}
+.contact-content{
+    position: absolute;
+    padding: 6px;
+    top: 27px;
+    transition: 2s;
+    background-color: #ffffff;
+    box-shadow: 2px 2px 5px #a3b1c6;
+    z-index: 8;
+    display: none;
+animation-name: dropdown-nav1;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+.contact-content img{
+    width: 17px;
+    float: right;
+    margin: 0;
+}
+
+@keyframes dropdown-nav1 {
+    0% {box-shadow: 3px 3px 20px red;}
+    50% {box-shadow: -3px -3px 20px blue}
+    70% {box-shadow: 3px 3px 20px green;}
+    100% {box-shadow: -3px 3px 20px red;}
+}
+.contact:hover .contact-content{
+    display: block;
+}
+
+/*HI, I'm Muhammad Saleem */
+.wellcome-main{
+    padding: 60px;
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 50px 0px;
+}
+.wellcome-main div{
+    text-align: center;
+    padding: 2px 15px;
+}
+.wellcome-main p{
+max-width: 550px;
+text-align: justify;
+font-size: large;
+}
+
+.wellcome-main-img{
+    max-width: 300px;
+    border-radius: 50%;
+    padding:5px;
+    border: 3px groove #2a2b2c;
+    box-shadow: 0px 0px 25px 10px #ffffff;
+    animation-name:wellcome-image;
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+    transition-timing-function: ease-in-out;
+    transition: 0.5s;
+}
+@keyframes wellcome-image {
+/* 0% {background: linear-gradient(#01090c,#76f323,purple);}
+25% {background: linear-gradient(red,blue,black);}
+50% {background: linear-gradient(yellow,purple,green);}
+75% {background: linear-gradient(gold,blue,red,black);}
+100% {background: linear-gradient(red, peru,black,blue);} */
+0% { box-shadow: 0px 0px 25px 10px yellow; transform: skewx(30deg);}
+25% { box-shadow: 0px 0px 25px 10px blue;}
+50% { box-shadow: 0px 0px 25px 10px red;}
+75% { box-shadow: 0px 0px 25px 10px purple;}
+100% { box-shadow: 0px 0px 25px 10px green; transform: skew(-30deg);}
+}
+.wellcome-main-img:hover{
+    filter: drop-shadow(0px 0px 10px red);
+    transform: skew(3deg);
+}
+
+.wellcome-icon-main{
+background:#e0e5ec;
+box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+border-radius: 20px;
+padding: 2px 15px;
+width: fit-content;
+justify-self: center;
+margin-top: 40px;
+}
+.wellcome-icon{
+    max-width: 25px;
+    box-shadow: 0px 0px 1px greenyellow;
+    border-radius: 4px;
+    margin: 2px 6px;
+    transition: 0.5s;
+}
+.wellcome-icon:hover{
+    box-shadow: 3px 3px 6px blue, -3px -3px 6px rgb(245, 92, 4);
+}
+/* About Me  */
+.about-me{
+width: 100%;
+display: flex;
+flex-wrap: wrap;
+flex-direction: row;
+justify-content: center;
+margin-top: 30px;
+}
+.about-me div{
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: x-large;
+}
+.about-me img{
+    max-width: 500px;
+    border-bottom: 3px solid black;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    margin-right: 20px;
+}
+.about-me img:hover{
+    filter: drop-shadow(0px 5px 8px yellow);
+}
+.about-me p{
+    max-width: 500px;
+    text-align: justify;
+    text-indent: 40px;
+    padding: 2px 15px;
+}
+
+/* My skills Main  */
+.myskills{
+    margin-top: 100px;
+}
+.myskills h1{
+    justify-self: center;
+    border-bottom: 3px solid green;
+    width: fit-content;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 3px 15px;
+
+}
+#skills-card-main{
+    padding: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    color: black;
+}
+.skills-card{
+    background-color: #ffffff;
+    box-shadow: 5px 5px 10px #a3b1c6;
+    margin: 8px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 280px;
+    min-width: 270px;
+    width: 100%;
+    height: 200px;
+    /* animation-name: cards; */
+    animation-duration: 4s;
+    animation-direction: alternate-reverse;
+    animation-iteration-count: infinite;
+}
+@keyframes cards {
+    0% {background-color: red; color: white;}
+    25% {background-color: green; color: white;}
+    50% {background-color: black; color: white;}
+    75% {background-color: purple; color: white;}
+    100% {background-color: yellow; color: black;}
+
+
+}
+.skills-card:hover{
+    box-shadow: 7px 7px 20px rgb(0, 255, 13), -7px -7px 20px rgb(4, 19, 241);
+    transition: 0.3s;
+}
+.skills-card img{
+    width: 100px;
+    border-top-right-radius: 50px;
+    float: left;
+    padding: 3px;
+}
+.skills-card img:hover{
+    box-shadow: 2px -2px 4px #a3b1c6;
+    border: 1px groove #e0e5ec;
+    transition: 0.3s;
+    width: 110px;
+}
+.skills-card h2{
+    border-bottom: 5px solid red;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+.skills-card h2:hover{
+    border-bottom: 5px solid blue;
+
+}
+.skills-card a{
+    text-decoration: none;
+    padding: 3px 6px;
+    border-left:  5px solid blue;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    background-color: #e0e5ec;
+    color: black;
+    text-transform: capitalize;
+   
+}
+.skills-card a:hover{
+    box-shadow: 3px 0px 6px 1px blue;
+    border-radius: 4px;
+    font-size: x-large;
+    transition: 0.3s;
+}
+.skills-card p{
+    border-right: 4px groove #a3b1c6;
+}
+
+/* Images Gallary  */
+.container{
+    margin-top: 60px;
+    padding: 8px;
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.container div{
+    padding: 0px 5px;
+    box-sizing: border-box;
+    box-shadow: 12px 10px 12px #2f353b ;
+    border-bottom: 3px solid blue;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    /* background: linear-gradient(#e94560,#3e2f5b); */
+    border-radius: 6px;
+    animation-name: container-card;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-direction:reverse;
+    margin: 5px;
+    color: yellow;
+    text-align: center;
+
+}
+@keyframes container-card {
+    0% {background: linear-gradient(#e94560,#3e2f5b);}
+    50% {background: linear-gradient(to right,#e94560,#3e2f5b);}
+    75% {background: linear-gradient(#3e2f5b,#3e2f5b);}
+    100% {background: linear-gradient(to left,#e94560,#e94560);}
+}
+.container h3{
+font-variant: small-caps;
+border-bottom: 3px solid #271f1fe0;
+border-bottom-left-radius: 6px;
+border-bottom-right-radius: 6px;
+
+}
+.container h3::first-letter{
+    font-size: 30px;
+    color: red;
+    text-shadow: 2px 2px white;
+    font-family:georgia,sans-serif;
+}
+
+.container img{
+    width: 200px;
+    max-width: 300px;
+    transition: 1s;
+    transition-timing-function: ease-out;
+    border-bottom: 4px solid black;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+ 
+.container img:hover{
+    box-shadow: 0px 4px 10px 4px #462c31;
+    border-radius: 10px;
+    filter: drop-shadow(0px 0px 10px yellow);
+}
+
+/* Footer section  */
+.footer{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+.footer div{
+    max-width: 200px;
+    padding: 5px 15px;
+}
+footer{
+    background: linear-gradient(to left,#2f353b,#06040a,rgb(43, 71, 43));
+    color: white;
+    text-shadow: 0px 0px 4px black;
+    text-align: center;
+    padding: 10px;
+}
+
+/* About HTML  */
+.box-main{
+    position: relative;
+    display: inline-block;
+    border-radius: 5px;
+    color:blue;
+    cursor: pointer;
+    background-color: #e0e5ec;
+    padding: 4px 15px;
+    margin: 5px;
+}
+.box-main:hover{
+    background-color: powderblue;
+}
+.box-child{
+    position: absolute;
+    top: 27px;
+    left: 20px;
+    min-width: 100px;
+    height: 100px;
+    background-color: #e0e5ec;
+    color: black;
+    box-shadow: 2px 2px 5px #a3b1c6;
+    padding: 5px 10px;
+    text-align: center;
+    overflow: auto;
+    z-index: 1;
+    display: none;
+}
+.box{
+    border-bottom: 1px solid rgb(202, 187, 187);
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    padding: 5px 0px;
+}
+.box:hover{
+    background-color: palegreen;
+}
+
+.box-main:hover .box-child{
+    display: block;
+}
+/* Images dropDown  */
+.image-main{
+    position: relative;
+    cursor: pointer;
+    display: inline;
+}
+.image-main img:hover{
+    opacity: 0.5;
+}
+.image-child{
+    position: absolute;
+    min-width: 150px;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 6px #a3b1c6;
+    border-radius: 3px;
+    left: 30px;
+    top: 14px;
+    z-index: 1;
+    display: none;
+    border: 2px solid blue;
+}
+.image-caption{
+    text-align: center;
+    padding: 5px;
+    color: black;
+}
+.image-main:hover .image-child{
+    display: block;
+}
+/* Skills percentage  */
+.skills-percentage{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.percentage-text{
+    width: 20%;
+    margin: 2px;
+    padding: 4px;
+    left: 17%;
+    position: relative;
+}
+.percentage-bar{
+    position: absolute;
+    width: 95%;
+    height: 10px;
+    background: #333;
+    border-radius: 8px;
+    top: 63%;
+}
+.percentage-bar{
+    box-shadow: 1px 1px 4px #2fce5e;
+}
+.percentage-bar span{
+    display: block;
+    height: 100%;
+    background: #00d4ff;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    animation: skills 0.5s infinite reverse;
+}
+@keyframes skills {
+    0% {background: linear-gradient(to right,lightseagreen,red,blue);}
+    25% {background: linear-gradient(to left,red,blue,lightseagreen);}
+    50% {background: linear-gradient(to right,blue,lightseagreen,red);}
+    75% {background: linear-gradient(to right,lightseagreen,red,blue);}
+    100% {background: linear-gradient(to left,red,blue,lightseagreen);}
+}

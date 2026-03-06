@@ -1,0 +1,206 @@
+body{ 
+    padding: 4px;
+}
+.container div{
+    text-align: center;
+}
+.logo img{
+    width: 50px;
+    border-bottom: 2px solid blue;
+    border-radius: 50%;
+    box-sizing: border-box;
+    box-shadow: inset 0px 0px 14px lightblue;
+    padding: 4px;
+}
+.logo img:hover{
+    filter: drop-shadow(0px 0px 7px orange);
+}
+.navbar{
+    max-width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: start;
+    padding: 3px;
+    list-style-type: none;
+    grid-column: span 2;
+}
+
+.navbar li{
+    border: 4px ridge lightseagreen;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 2px 10px;
+    cursor: pointer;
+    position: relative;
+    background-color: aliceblue;
+    transition: 0.5s;
+}
+.navbar li::before{
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 5%;
+    width:90%;
+    height: 40%;
+    background-color: white;
+    transition: 0.5s;
+    transform-origin: center;
+}
+.navbar li::after{
+    content: "";
+    position: absolute;
+    top: 90%;
+    left: 5%;
+    width:90%;
+    height: 40%;
+    background-color: white;
+    transition: 0.5s;
+    transform-origin: center;
+}
+.navbar li:hover::before,
+.navbar li:hover::after{
+    transform: scale(0);
+}
+.navbar li:hover{
+    box-shadow:inset 0px 0px 25px lightseagreen;
+}
+.contact button{
+    border: 4px ridge lightseagreen;
+    border-radius: 6px;
+    font-size: large;
+    font-weight: bold;
+    padding: 2px 10px;
+    cursor: pointer;
+    position: relative;
+    background-color: aliceblue;
+}
+.contact button::before{
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 5%;
+    width:90%;
+    height: 40%;
+    background-color: white;
+    transition: 0.5s;
+    transform-origin: left;
+}
+.contact button::after{
+    content: "";
+    position: absolute;
+    top: 90%;
+    left: 5%;
+    width:90%;
+    height: 40%;
+    background-color: white;
+    transition: 0.5s;
+    transform-origin: right;
+}
+.contact button:hover::before,
+.contact button:hover::after{
+    transform: scale(0);
+}
+/* Skills Percentage */
+.skills-percentage{
+    display: flex;
+}
+.percentage-text{
+    width: 20%;
+    margin: 2px;
+    padding: 4px;
+    left: 17%;
+    position: relative;
+}
+.percentage-bar{
+    position: absolute;
+    width: 95%;
+    height: 10px;
+    background: #333;
+    border-radius: 8px;
+    top: 63%;
+}
+.percentage-bar span{
+    display: block;
+    height: 100%;
+    background: #00d4ff;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    animation: skills 0.5s infinite reverse;
+}
+@keyframes skills {
+    0% {background: linear-gradient(to right,lightseagreen,red,blue);}
+    25% {background: linear-gradient(to left,red,blue,lightseagreen);}
+    50% {background: linear-gradient(to right,blue,lightseagreen,red);}
+    75% {background: linear-gradient(to right,lightseagreen,red,blue);}
+    100% {background: linear-gradient(to left,red,blue,lightseagreen);}
+    
+}
+
+/* Picture  */
+figure{
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 4px;
+    background-color: azure;
+    box-shadow: 4px 4px 10px #555, -4px -4px 10px #00d4ff;
+    text-align: center;
+    width: 260px;
+    height: 250px;
+    transition: 0.4s;
+}
+figure img{
+    width:  200px;
+    height: 200px;
+    box-shadow: 0px 3px 5px currentColor;
+    z-index: 1;
+    transition: 0.4s;
+}
+figure img:hover{
+    width: 250px;
+    height: 250px;
+}
+/* Section */
+section{
+    width: 80px;
+    height:  30px;
+    text-align: center;
+    background-color: #00d4ff;
+    word-break: break-all;
+    overflow: hidden;
+    padding: 4px;
+    transition: 0.4s ease;
+}
+section:hover{
+    height: 90px;
+    box-shadow:inset 0px 0px 40px 6px white;
+    border-bottom: 4px ridge black;
+    cursor: auto;
+    border-radius: 5px;
+}
+.button{
+    position: relative;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+.section-more{
+    position: absolute;
+    left: 0;
+    width: 150px;
+    word-break: normal;
+    background-color: aliceblue;
+    box-shadow: 2px 2px 5px #0e262b;
+    z-index: 2;
+    display: none;
+}
+.button:hover .section-more {
+    display: block;
+}
+.button:hover section{
+    height: 150px;
+}
+iframe{
+    width: 300px;
+    height: 300px;
+}
